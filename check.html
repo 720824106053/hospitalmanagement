@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Patient Disease</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    max-width: 400px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    background: #1f3c88;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #163172;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+a{
+            text-decoration: none;
+            color: #1f3c88;
+            font-weight: bold;
+        }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Patient Disease</h2>
+
+<input type="text" id="pid" placeholder="Enter Patient ID">
+
+<button onclick="checkDisease()">Check</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+const patients = [
+    { id: "P001", name: "John Doe", disease: "Diabetes" },
+    { id: "P002", name: "Mary Smith", disease: "Hypertension" },
+    { id: "P003", name: "David Lee", disease: "Asthma" },
+    { id: "P004", name: "Sarah Brown", disease: "Heart Disease" },
+    { id: "P005", name: "Michael Johnson", disease: "Pneumonia" },
+    { id: "P006", name: "Emma Wilson", disease: "COVID-19" },
+    { id: "P007", name: "Daniel Martinez", disease: "Arthritis" },
+    { id: "P008", name: "Olivia Taylor", disease: "Migraine" },
+    { id: "P009", name: "James Anderson", disease: "Kidney Stones" },
+    { id: "P010", name: "Sophia Thomas", disease: "Malaria" },
+    { id: "P011", name: "William Harris", disease: "Typhoid" },
+    { id: "P012", name: "Ava Clark", disease: "Anemia" },
+    { id: "P013", name: "Benjamin Lewis", disease: "Hepatitis" },
+    { id: "P014", name: "Isabella Walker", disease: "Back Pain" },
+    { id: "P015", name: "Ethan Hall", disease: "Food Poisoning" }
+];
+
+function checkDisease() {
+    let pid = document.getElementById("pid").value.trim();
+
+    let patient = patients.find(p => p.id === pid);
+
+    if (patient) {
+        document.getElementById("result").innerHTML =
+            `Patient Name: ${patient.name}<br>Disease: ${patient.disease}`;
+    } else {
+        document.getElementById("result").innerHTML =
+            "❌ Patient ID not found!";
+    }
+}
+</script>
+<br>
+<br>
+<center>
+    <a href="cured.html" id="">Cured Patient Disease</a>
+         </center>
+
+</body>
+</html>

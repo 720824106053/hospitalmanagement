@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cured Patient Disease</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    max-width: 420px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+button {
+    background: #1f3c88;
+    color: white;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Cured Patient Disease</h2>
+
+<input type="text" id="pid" placeholder="Enter Patient ID (P001...)">
+
+<button onclick="checkPatient()">Check</button>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<script>
+const patients = {
+    "P001": { disease: "Diabetes", status: "Cured" },
+    "P004": { disease: "Heart Disease", status: "Cured" },
+    "P006": { disease: "COVID-19", status: "Cured" },
+    "P009": { disease: "Kidney Stones", status: "Cured" },
+    "P013": { disease: "Hepatitis", status: "Cured" }
+};
+
+function checkPatient() {
+    let id = document.getElementById("pid").value.trim().toUpperCase();
+
+    if (patients[id]) {
+        document.getElementById("result").innerHTML =
+            "Status: " + patients[id].status +
+            "<br>Disease: " + patients[id].disease;
+    } else {
+        document.getElementById("result").innerHTML =
+            "❌ Patient ID not found or not cured";
+    }
+}
+</script>
+
+</body>
+</html>
